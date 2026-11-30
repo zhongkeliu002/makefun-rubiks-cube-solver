@@ -1,20 +1,20 @@
-// Rubik's Cube solver for the make.fun bounty
+// Rubik's Cube solver, written for the make.fun bounty
 // "Build the best Rubik's Cube solver, 29 November 2026"
 // https://make.fun/bounty/rubiks-cube-solver-01-run-20261129
 //
-// One program answers 10 scrambled 3x3 cubes in a single run of at most
-// 60 seconds. Input: cube.txt holds a 54-letter facelet string (Kociemba
-// order, faces U, R, F, D, L, B). Output: a move string solving it, as
-// short as possible in the half-turn metric. Scrambles are 16-18 random
-// face turns; a solution is scored against par (scramble length - 2), and
-// a reward needs a score strictly above the house two-phase 1.0.0 baseline.
+// A single run answers 10 scrambled 3x3 cubes within 60 seconds. The input
+// is cube.txt, a 54-letter facelet string in Kociemba order (faces U, R, F,
+// D, L, B); the output is a move string that solves it, kept as short as
+// possible in the half-turn metric. Scrambles are 16-18 random face turns;
+// a solution is scored against par (scramble length minus 2), and a reward
+// needs a score strictly above the house two-phase 1.0.0 baseline.
 //
-// Method: Kociemba two-phase search (cubie model), deterministic:
+// Method: Kociemba two-phase search over a cubie model, deterministic:
 // fixed move order, fixed node budgets, no clock, no randomness.
-// No dependencies; plain JavaScript syntax inside this .ts file so Node 22
+// No dependencies; plain JavaScript syntax inside this .ts file, so Node 22
 // type-stripping runs it as-is.
 //
-// NOTE on I/O contract: the starter kit (practice set, exact harness
+// NOTE on the I/O contract: the starter kit (practice set, exact harness
 // protocol) could not be downloaded in this session, so main() accepts
 // several input shapes (a file with one or ten 54-char lines, or a
 // directory of cube files) and writes one move string per line to stdout
